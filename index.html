@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Mutiara Novia</title>
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+     <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-dark: #1e1412; /* Brown Espresso lebih pekat */
+        --bg-accent: #2a1d1a;
+        --text-main: #f2e6d8;
+        --pink-soft: #d4a5a5;
+        --gold: #c5a059;
+        --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        font-family: "Poppins", sans-serif;
+        line-height: 1.8;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* Navigasi */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(30, 20, 18, 0.9);
+        backdrop-filter: blur(20px);
+        z-index: 1000;
+        border-bottom: 0.5px solid rgba(197, 160, 89, 0.1);
+      }
+
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-main);
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: var(--transition);
+        opacity: 0.5;
+      }
+
+      .nav-links a:hover {
+        opacity: 1;
+        color: var(--pink-soft);
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 0 10%;
+        gap: 4rem;
+      }
+
+      .hero-image-container {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      /* Foto Kotak Minimalis */
+      .profile-square {
+        width: 400px;
+        height: 400px;
+        background: var(--bg-accent);
+        position: relative;
+        border: 1px solid rgba(197, 160, 89, 0.3);
+        box-shadow:
+          20px 20px 0px var(--bg-accent),
+          21px 21px 0px var(--gold);
+      }
+
+      .profile-square img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(20%) contrast(1.05);
+      }
+
+      .hero-content h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        color: var(--text-main);
+      }
+
+      .hero-content h1 span {
+        color: var(--pink-soft);
+        font-style: italic;
+      }
+
+      /* Section Layouts */
+      section {
+        padding: 140px 10%;
+      }
+
+      .section-header {
+        margin-bottom: 4rem;
+        max-width: 600px;
+      }
+
+      .section-header span {
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        font-size: 0.7rem;
+        color: var(--gold);
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .section-header h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        color: var(--pink-soft);
+      }
+
+      /* Philosophy Section (New) */
+      .philosophy {
+        background: var(--bg-accent);
+        text-align: center;
+        padding: 100px 15%;
+      }
+
+      .philosophy blockquote {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        font-style: italic;
+        color: var(--text-main);
+        position: relative;
+      }
+
+      /* Areas of Interest (New) */
+      .interest-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .interest-card {
+        padding: 2.5rem;
+        border: 1px solid rgba(242, 230, 216, 0.1);
+        transition: var(--transition);
+      }
+
+      .interest-card:hover {
+        background: rgba(212, 165, 165, 0.05);
+        border-color: var(--pink-soft);
+      }
+
+      .interest-card h3 {
+        font-family: "Playfair Display", serif;
+        color: var(--gold);
+        margin-bottom: 1rem;
+      }
+
+      /* Experience & Awards */
+      .timeline {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+      }
+
+      .experience-item {
+        margin-bottom: 3rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgba(242, 230, 216, 0.05);
+      }
+
+      .experience-item .date {
+        font-size: 0.8rem;
+        color: var(--gold);
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      /* Works Section */
+      .work-featured {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        background: var(--bg-accent);
+        align-items: center;
+        border: 1px solid rgba(197, 160, 89, 0.1);
+      }
+
+      .work-info {
+        padding: 4rem;
+      }
+
+      .work-image {
+        height: 400px;
+        background: #444;
+        /* Placeholder untuk screenshot website tugas */
+        background-image: url("https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&q=80&w=800");
+        background-size: cover;
+        background-position: center;
+      }
+
+      /* Contact Section */
+      .contact-box {
+        text-align: center;
+        padding: 100px 0;
+        border-top: 1px solid rgba(197, 160, 89, 0.2);
+      }
+
+      .contact-methods {
+        display: flex;
+        justify-content: center;
+        gap: 4rem;
+        margin-top: 3rem;
+      }
+
+      .contact-methods a {
+        color: var(--text-main);
+        text-decoration: none;
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        transition: var(--transition);
+        opacity: 0.7;
+      }
+
+      .contact-methods a:hover {
+        opacity: 1;
+        color: var(--pink-soft);
+        transform: translateY(-5px);
+      }
+
+      /* Reveal Animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: var(--transition);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer {
+        padding: 3rem;
+        text-align: center;
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        opacity: 0.3;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .timeline,
+        .work-featured {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          height: auto;
+          padding-top: 120px;
+          text-align: center;
+        }
+        .hero-image-container {
+          justify-content: center;
+        }
+        .profile-square {
+          width: 300px;
+          height: 300px;
+        }
+        .hero-content h1 {
+          font-size: 2.8rem;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#" class="logo">Mutiara's Journey</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">Journal</a>
+        <a href="#interests">Interests</a>
+        <a href="#works">Project</a>
+        <a href="#activities">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+      <div class="hero-content reveal">
+        <span>Student of Life</span>
+        <h1>Curating <span>Knowledge</span> & Curiosity.</h1>
+        <p>
+          Halo, saya Mutiara Novia Putri. Pelajar yang sedang menempuh
+          pendidikan di SMA Negeri 1 Subang. Saya percaya bahwa pendidikan
+          adalah seni untuk memahami dunia secara mendalam.
+        </p>
+      </div>
+      <div class="hero-image-container reveal">
+        <div class="profile-square">
+          <!-- SILAKAN GANTI URL FOTO DISINI -->
+          <a href="https://ibb.co.com/Lz15f0X0"><img src="https://i.ibb.co.com/wN4s1dFd/In-Shot-20250111-084941126.jpg" alt="In-Shot-20250111-084941126" border="0"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="philosophy reveal">
+      <blockquote>
+        "Science is not just a subject, it's a way of seeing the beauty in every
+        small detail of existence."
+      </blockquote>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="section-header reveal">
+        <span>01. The Journal</span>
+        <h2>Tentang Perjalanan Saya</h2>
+      </div>
+      <div style="max-width: 800px" class="reveal">
+        <p style="margin-bottom: 2rem; font-size: 1.1rem">
+          Bagi saya, menjadi seorang pelajar berarti menjadi seorang pengamat.
+          Ketertarikan saya pada dunia sains lahir dari kebiasaan mencatat
+          hal-hal kecil di sekitar. Dari sanalah saya belajar tentang disiplin,
+          ketelitian, dan kejujuran dalam mencari data.
+        </p>
+        <p>
+          Hobi saya adalah membaca buku dan mendengarkan musik. Keduanya
+          memberikan ruang bagi saya untuk beristirahat sejenak sekaligus
+          menyegarkan pikiran. Sementara itu, cita-cita saya sebagai
+          <i>engineer</i> terus memotivasi saya untuk memberikan yang terbaik di
+          dalam setiap tugas dan proses pembelajaran di sekolah.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interests Section (New) -->
+    <section id="interests">
+      <div class="section-header reveal">
+        <span>02. Focus Area</span>
+        <h2>Bidang Eksplorasi</h2>
+      </div>
+      <div class="interest-grid reveal">
+        <div class="interest-card">
+          <h3>Math</h3>
+          <p>
+            Mengembangkan pemahaman konsep matematika serta penerapannya dalam
+            pemecahan masalah
+          </p>
+        </div>
+        <div class="interest-card">
+          <h3>Informatics</h3>
+          <p>
+            Memahami dasar pemrograman dan algoritma sebagai solusi berbasis
+            teknologi
+          </p>
+        </div>
+        <div class="interest-card">
+          <h3>Chemistry</h3>
+          <p>
+            Mendalami reaksi kimia, sifat zat, serta penerapan konsep kimia
+            dalam kehidupan sehari-hari
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works">
+      <div class="section-header reveal">
+        <span>03. Showcase</span>
+        <h2>Karya Terpilih</h2>
+      </div>
+      <div class="work-featured reveal">
+        <div class="work-image"></div>
+        <div class="work-info">
+          <h3>Tugas Sekolah</h3>
+          <p style="margin-bottom: 1.5rem">
+            Website "BelajarBareng" dengan judul "The Legacy of Albert Einstein"
+          </p>
+          <a
+            href="https://mtyraanp.github.io/portofolio/"
+            style="
+              color: var(--gold);
+              text-transform: uppercase;
+              font-size: 0.8rem;
+              letter-spacing: 2px;
+              text-decoration: none;
+            "
+            >View Project &rarr;</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Activities & Awards Section -->
+    <section id="activities">
+      <div class="section-header reveal">
+        <span>04. Milestone</span>
+        <h2>Pengalaman & Prestasi</h2>
+      </div>
+      <div class="timeline reveal">
+        <div>
+          <h3 style="margin-bottom: 2rem; color: var(--gold)">ORGANISASI</h3>
+          <div class="experience-item">
+            <span class="date">2021 — 2022</span>
+            <h4>Ketua Ekstrakurikuler KIR Matematika</h4>
+            <p>
+              Memimpin, mengatur, dan memastikan kegiatan ekstrakurikuler
+              berjalan lancar.
+          </div>
+          <div class="experience-item">
+            <span class="date">2021 — 2022</span>
+            <h4>Sekretaris OSIS SMP Negeri 1 Jalancagak</h4>
+            <p>
+              Bertanggung jawab atas administrasi dan manajemen inventaris
+              organisasi.
+            </p>
+          </div>
+            <div class="experience-item">
+              <span class="date">2024 - 2025</span>
+              <h4>Ketua Seksi Bidang 10 OSIS SMA Negeri 1 Subang</h4>
+              <p>
+                Merencanakan, memimpin dan melaksanakan program kerja sesuai
+                bidang.
+              </p>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 2rem; color: var(--gold)">PENGHARGAAN</h3>
+            <div class="experience-item">
+              <span class="date">Oktober 2022</span>
+              <h4> Finalis Olimpiade Sains Nasional (OSN) IPS Tahun
+                2022</h4>
+              <p>Urutan 53 OSN IPS tingkat Nasional tahun 2022</p>
+            </div>
+            <div class="experience-item">
+              <span class="date">Maret 2024</span>
+              <h4> Peserta Olimpiade Sains Nasional (OSN) Cabang Matematika Tahun
+                2024</h4>
+              <p>Menjadi perwakilan sekolah dalam ajang OSN tingkat Kabupaten</p>
+            </div>
+            <div class="experience-item">
+              <span class="date">Juni 2025</span>
+              <h4>
+                Peserta Olimpiade Sains Nasional (OSN) Cabang Informatika Tahun
+                2024
+              </h4>
+              <p>
+                Menjadi perwakilan sekolah dalam ajang OSN tingkat Kabupaten
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-box">
+      <div class="reveal">
+        <span>05. Connectivity</span>
+        <h2
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            font-size: 3rem;
+            margin-top: 10px;
+          "
+        >
+          Mari Berbincang.
+        </h2>
+        <p style="margin-top: 1rem; opacity: 0.7">
+          Terbuka untuk kolaborasi atau sekadar berbagi cerita.
+        </p>
+        <div class="contact-methods">
+          <a href="mailto:mutiaranovia16@gmail.com">Email</a>
+          <a href="https://www.instagram.com/mtyraanp">Instagram</a>
+          <a href="https://github.com/mtyraanp">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>DESIGNED BY MUTIARA NOVIA &mdash; 2026</footer>
+
+    <script>
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      window.addEventListener("scroll", reveal);
+      window.onload = reveal;
+    </script>
+  </body>
+</html>
